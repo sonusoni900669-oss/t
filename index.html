@@ -5,7 +5,6 @@
     <title>Premium Emerald Event</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-/* CSS BILKUL SAME HAI - NO CHANGE */
 :root { --premium-gold: #ffd700; --emerald-green: #00ff88; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; }
 html, body { width: 100%; margin: 0; padding: 0; background: #000; overflow-x: hidden; height: 100%; }
@@ -30,18 +29,23 @@ body { font-family: 'Inter', sans-serif; color: white; -webkit-font-smoothing: a
 .banner-section::after { content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 100px; background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.9)); z-index: 2; }
 .bg-banner { width: 100%; height: auto; display: block; object-fit: contain; }
 
-/* MERGED RULES & GIFT STYLES */
+/* RE-SET GAME INSTRUCTIONS (NO GIFT IMAGE) */
 .premium-rules { 
     position: absolute; 
-    bottom: 5%; 
+    bottom: 0%; 
     width: 90%; 
     left: 5%; 
     text-align: center; 
     z-index: 10; 
-    padding: 15px;
+    padding: 20px 15px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 15px;
 }
 
 .rules-header { 
@@ -50,29 +54,10 @@ body { font-family: 'Inter', sans-serif; color: white; -webkit-font-smoothing: a
     font-weight: 900; 
     color: var(--premium-gold); 
     text-transform: uppercase; 
-    margin-bottom: 12px; 
+    margin-bottom: 15px; 
     display: block; 
     letter-spacing: 3px; 
     text-shadow: 0 2px 10px rgba(0,0,0,1); 
-    position: relative;
-}
-
-@keyframes giftEmerging {
-    0% { transform: translateY(30px) scale(0); opacity: 0; }
-    50% { opacity: 1; }
-    100% { transform: translateY(-70px) scale(1.1); opacity: 1; }
-}
-
-.emerging-gift {
-    position: absolute;
-    width: 120px;  /* INCREASED SIZE FOR BETTER VISIBILITY */
-    height: 120px; /* INCREASED SIZE FOR BETTER VISIBILITY */
-    left: calc(50% - 60px); /* ADJUSTED CENTER CALCULATION (120/2) */
-    top: 0;
-    z-index: 15;
-    animation: giftEmerging 1.5s ease-out forwards;
-    filter: drop-shadow(0 0 15px var(--premium-gold));
-    image-rendering: pixelated; /* ENSURES SHARP IMAGE (NO BLUR) WHEN SCALED */
 }
 
 .rules-body { 
@@ -81,9 +66,9 @@ body { font-family: 'Inter', sans-serif; color: white; -webkit-font-smoothing: a
     font-size: 14px; 
     line-height: 1.8; 
     text-align: center; 
-    text-shadow: 0 1px 15px rgba(0,0,0,1); 
+    width: 100%;
 }
-.rules-row { color: #f0f0f0; margin-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 2px; }
+.rules-row { color: #f0f0f0; margin-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 4px; display: flex; justify-content: center; gap: 8px; }
 
 /* BOTTOM UI */
 .bottom-container { width: 100%; background: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.2) 100%), url('bottom.png'); background-size: cover; background-position: top center; background-repeat: no-repeat; display: flex; flex-direction: column; align-items: center; padding-bottom: 120px; }
@@ -136,13 +121,12 @@ body { font-family: 'Inter', sans-serif; color: white; -webkit-font-smoothing: a
             </div>
 
             <div class="premium-rules">
-                <img src="gift.png" class="emerging-gift">
                 <span class="rules-header">Game Instructions</span>
                 <div class="rules-body">
-                    <div class="rules-row">🏆 <span style="color:var(--premium-gold); font-weight:900;">RANK 1</span>: 3% Extra Charms</div>
-                    <div class="rules-row">💎 <span style="color:var(--premium-gold); font-weight:900;">RANK 2</span>: 2% Extra Charms</div>
-                    <div class="rules-row">✨ <span style="color:var(--premium-gold); font-weight:900;">RANK 3</span>: 1% Extra Charms</div>
-                    <div style="font-size: 11px; margin-top: 8px; color: #aaa; text-shadow: 0 1px 5px #000;">Rewards will be credited automatically after the event ends.</div>
+                    <div class="rules-row"><span>🏆</span> <span style="color:var(--premium-gold); font-weight:900;">RANK 1</span>: 3% Extra Charms</div>
+                    <div class="rules-row"><span>🏆</span> <span style="color:var(--premium-gold); font-weight:900;">RANK 2</span>: 2% Extra Charms</div>
+                    <div class="rules-row"><span>🏆</span> <span style="color:var(--premium-gold); font-weight:900;">RANK 3</span>: 1% Extra Charms</div>
+                    <div style="font-size: 11px; margin-top: 10px; color: rgba(255,255,255,0.6); line-height: 1.4;">Rewards will be credited automatically after the event ends.</div>
                 </div>
             </div>
         </div>
