@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Premium Emerald Event</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* CSS BILKUL SAME HAI - NO CHANGE */
+:root { --premium-gold: #ffd700; --emerald-green: #00ff88; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; }
+html, body { width: 100%; margin: 0; padding: 0; background: #000; overflow-x: hidden; height: 100%; }
+body { font-family: 'Inter', sans-serif; color: white; -webkit-font-smoothing: antialiased; }
+.wrapper { width: 100%; max-width: 480px; margin: 0 auto; min-height: 100vh; background: #000; position: relative; display: flex; flex-direction: column; }
+
+@keyframes leafFall { 0% { transform: translateY(-20px) translateX(0) rotate(0deg) scale(0.8); opacity: 0; } 10% { opacity: 1; } 80% { opacity: 0.8; } 100% { transform: translateY(350px) translateX(40px) rotate(480deg) scale(1); opacity: 0; } }
+.leaf-container { position: absolute; width: 100%; height: 400px; top: 0; pointer-events: none; z-index: 11; overflow: hidden; }
+.leaf { position: absolute; width: 12px; height: 18px; background: linear-gradient(135deg, #ffd700, #b8860b); border-radius: 0 100% 0 100%; box-shadow: 0 0 5px rgba(255, 215, 0, 0.3); opacity: 0; animation: leafFall 5s ease-in infinite; }
+
+@keyframes crownRotate { 0% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(5px, -5px) rotate(5deg); } 50% { transform: translate(0, -10px) rotate(0deg); } 75% { transform: translate(-5px, -5px) rotate(-5deg); } 100% { transform: translate(0, 0) rotate(0deg); } }
+.crown-anim { animation: crownRotate 4s infinite ease-in-out; transform-origin: center bottom; }
+
+@keyframes crystalShine { 0% { transform: skewX(-20deg) translateX(-150%); opacity: 0; } 50% { opacity: 0.8; } 100% { transform: skewX(-20deg) translateX(250%); opacity: 0; } }
+@keyframes pulseJoin { 0% { transform: translateX(-50%) scale(1); box-shadow: 0 10px 25px rgba(0, 255, 136, 0.4); } 50% { transform: translateX(-50%) scale(1.05); box-shadow: 0 15px 35px rgba(0, 255, 136, 0.7); } 100% { transform: translateX(-50%) scale(1); box-shadow: 0 10px 25px rgba(0, 255, 136, 0.4); } }
+
+.music-btn { position: absolute; top: 20px; right: 20px; z-index: 1000; cursor: pointer; background: rgba(0, 0, 0, 0.5); padding: 10px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff; }
+.music-btn svg { width: 20px; height: 20px; fill: #fff; }
+
+.event-content { width: 100%; display: flex; flex-direction: column; z-index: 5; position: relative; }
+.banner-section { width: 100%; position: relative; margin-bottom: -2px; }
+.banner-section::after { content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 100px; background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.9)); z-index: 2; }
+.bg-banner { width: 100%; height: auto; display: block; object-fit: contain; }
+
+/* MERGED RULES & GIFT STYLES */
+.premium-rules { 
+    position: absolute; 
+    bottom: 5%; 
+    width: 90%; 
+    left: 5%; 
+    text-align: center; 
+    z-index: 10; 
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.rules-header { 
+    font-family: 'Cinzel', serif; 
+    font-size: 18px; 
+    font-weight: 900; 
+    color: var(--premium-gold); 
+    text-transform: uppercase; 
+    margin-bottom: 12px; 
+    display: block; 
+    letter-spacing: 3px; 
+    text-shadow: 0 2px 10px rgba(0,0,0,1); 
+    position: relative;
+}
+
+@keyframes giftEmerging {
+    0% { transform: translateY(30px) scale(0); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-70px) scale(1.1); opacity: 1; }
+}
+
+.emerging-gift {
+    position: absolute;
+    width: 120px;  /* INCREASED SIZE FOR BETTER VISIBILITY */
+    height: 120px; /* INCREASED SIZE FOR BETTER VISIBILITY */
+    left: calc(50% - 60px); /* ADJUSTED CENTER CALCULATION (120/2) */
+    top: 0;
+    z-index: 15;
+    animation: giftEmerging 1.5s ease-out forwards;
+    filter: drop-shadow(0 0 15px var(--premium-gold));
+    image-rendering: pixelated; /* ENSURES SHARP IMAGE (NO BLUR) WHEN SCALED */
+}
+
+.rules-body { 
+    font-family: 'Playfair Display', serif; 
+    font-style: italic; 
+    font-size: 14px; 
+    line-height: 1.8; 
+    text-align: center; 
+    text-shadow: 0 1px 15px rgba(0,0,0,1); 
+}
+.rules-row { color: #f0f0f0; margin-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 2px; }
+
+/* BOTTOM UI */
+.bottom-container { width: 100%; background: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.2) 100%), url('bottom.png'); background-size: cover; background-position: top center; background-repeat: no-repeat; display: flex; flex-direction: column; align-items: center; padding-bottom: 120px; }
+.timer-box { display: flex; gap: 15px; margin-top: 25px; padding: 12px 20px; background: rgba(0,0,0,0.7); border-radius: 20px; border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(5px); }
+.time-unit { text-align: center; font-size: 9px; color: #ccc; text-transform: uppercase; font-weight: 700; }
+.time-num { font-family: "Times New Roman", Times, serif; font-size: 28px; font-weight: 700; color: var(--premium-gold); display: block; line-height: 1; margin-bottom: 4px; }
+
+.podium-section { width: 100%; display: flex; justify-content: center; align-items: flex-end; margin-top: 100px; padding: 0; height: 200px; position: relative; gap: 0; flex-wrap: nowrap; }
+.podium-base { display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; padding-bottom: 12px; box-sizing: border-box; border: 1px solid rgba(255, 255, 255, 0.1); border-bottom: none; flex-shrink: 0; }
+.p-rank1 { width: 17%; height: 100px; order: 2; z-index: 3; border-top: 8px solid #FFD700; background: linear-gradient(180deg, rgba(255, 215, 0, 0.3), rgba(0,0,0,0.8)); margin-left: -1px; margin-right: -1px; }
+.p-rank2 { width: 16%; height: 75px; order: 1; z-index: 2; border-top: 8px solid #C0C0C0; background: linear-gradient(180deg, rgba(192, 192, 192, 0.3), rgba(0,0,0,0.8)); }
+.p-rank3 { width: 16%; height: 60px; order: 3; z-index: 1; border-top: 8px solid #CD7F32; background: linear-gradient(180deg, rgba(205, 127, 50, 0.3), rgba(0,0,0,0.8)); }
+
+.profile-wrapper { position: absolute; bottom: 106%; left: 50%; transform: translateX(-50%); width: 78px; display: flex; flex-direction: column; align-items: center; }
+.avatar-img { width: 79%; aspect-ratio: 1/1; border-radius: 50%; border: 2.5px solid #fff; object-fit: cover; z-index: 10; }
+.podium-rank-text { font-family: 'Cinzel', serif; font-size: 8px; font-weight: 900; color: white; text-shadow: 0px 2px 4px rgba(0,0,0,0.5); margin-top: 20px; }
+.podium-gift-container { display: flex; align-items: center; gap: 3px; }
+.gift-icon-small { width: 12px; height: 12px; object-fit: contain; }
+.podium-gift { font-family: 'Cinzel', serif; font-size: 10px; font-weight: 700; color: var(--premium-gold); }
+
+.list-container { width: 100%; padding: 30px 15px; }
+.rank-item { display: flex; align-items: center; padding: 12px 25px; margin-bottom: 15px; position: relative; overflow: hidden; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); clip-path: polygon(6% 0%, 94% 0%, 100% 50%, 94% 100%, 6% 100%, 0% 50%); background: rgba(255, 215, 0, 0.05); border-left: 2px solid var(--premium-gold); border-right: 2px solid var(--premium-gold); }
+.rank-item::after { content: ""; position: absolute; top: 0; left: 0; width: 80px; height: 100%; background: linear-gradient(to right, transparent, rgba(255, 215, 0, 0.5), transparent); animation: crystalShine 2s infinite linear; z-index: 1; }
+.rank-n { width: 35px; font-weight: 900; color: #fff; font-size: 18px; font-family: 'Cinzel', serif; font-style: italic; }
+.list-avatar { width: 42px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.5); margin: 0 15px; }
+.user-name { flex-grow: 1; font-size: 14px; font-weight: 700; color: #fff; letter-spacing: 0.5px; }
+.gift-icon-list { width: 15px; height: 15px; object-fit: contain; }
+.gift-val { color: var(--premium-gold); font-weight: 900; font-size: 13px; font-family: 'Cinzel', serif; }
+
+.join-btn { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 340px; padding: 16px; background: linear-gradient(45deg, #00ff88, #009955); border-radius: 50px; color: black; font-weight: 900; text-align: center; text-decoration: none; z-index: 2000; text-transform: uppercase; animation: pulseJoin 2s infinite ease-in-out; }
+</style>
+</head>
+<body onclick="handleFirstClick()">
+
+<audio id="chillMusic" loop src="chill.mp3"></audio>
+
+<div class="wrapper">
+    <div class="music-btn" onclick="toggleMusic()">
+        <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+    </div>
+
+    <div class="event-content">
+        <div class="banner-section">
+            <img src="angel.png" class="bg-banner">
+            <div class="leaf-container">
+                <div class="leaf" style="left: 3%; animation-delay: 0s;"></div>
+                <div class="leaf" style="left: 20%; animation-delay: 2s;"></div>
+                <div class="leaf" style="right: 3%; animation-delay: 1s;"></div>
+                <div class="leaf" style="left: 45%; animation-delay: 1.5s;"></div>
+            </div>
+
+            <div class="premium-rules">
+                <img src="gift.png" class="emerging-gift">
+                <span class="rules-header">Game Instructions</span>
+                <div class="rules-body">
+                    <div class="rules-row">🏆 <span style="color:var(--premium-gold); font-weight:900;">RANK 1</span>: 3% Extra Charms</div>
+                    <div class="rules-row">💎 <span style="color:var(--premium-gold); font-weight:900;">RANK 2</span>: 2% Extra Charms</div>
+                    <div class="rules-row">✨ <span style="color:var(--premium-gold); font-weight:900;">RANK 3</span>: 1% Extra Charms</div>
+                    <div style="font-size: 11px; margin-top: 8px; color: #aaa; text-shadow: 0 1px 5px #000;">Rewards will be credited automatically after the event ends.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-container">
+            <div class="timer-box">
+                <div class="time-unit"><span class="time-num" id="days">00</span>Days</div>
+                <div class="time-unit"><span class="time-num" id="hours">00</span>Hrs</div>
+                <div class="time-unit"><span class="time-num" id="mins">00</span>Min</div>
+                <div class="time-unit"><span class="time-num" id="secs">00</span>Sec</div>
+            </div>
+            <div id="podium-area" class="podium-section"></div>
+            <div id="rank-list-items" class="list-container"></div>
+        </div>
+    </div>
+</div>
+
+<a href="diamond_shop.html" class="join-btn">🚀 JOIN & PURCHASE DIAMONDS</a>
+
+<script>
+    let musicStarted = false;
+    function handleFirstClick() {
+        if (!musicStarted) {
+            const music = document.getElementById('chillMusic');
+            music.play().then(() => { musicStarted = true; }).catch(e => {});
+        }
+    }
+
+    async function getLiveLeaderboard() {
+        try {
+            const users = [
+                { id: 101, name: "Alpha_King", gifts: 5200, img: "https://i.pravatar.cc/100?u=1" },
+                { id: 102, name: "Queen_Rose", gifts: 4500, img: "https://i.pravatar.cc/100?u=2" },
+                { id: 103, name: "Zenix_Pro", gifts: 3800, img: "https://i.pravatar.cc/100?u=3" },
+                { id: 104, name: "Shadow_X", gifts: 2100, img: "https://i.pravatar.cc/100?u=4" },
+                { id: 105, name: "Nova_Star", gifts: 1800, img: "https://i.pravatar.cc/100?u=5" },
+                { id: 106, name: "Mystic_Soul", gifts: 2500, img: "https://i.pravatar.cc/100?u=6" },
+                { id: 107, name: "Gamer_Boy", gifts: 900, img: "https://i.pravatar.cc/100?u=7" },
+                { id: 108, name: "Titan_Force", gifts: 3100, img: "https://i.pravatar.cc/100?u=8" },
+                { id: 109, name: "Ruby_Gem", gifts: 1200, img: "https://i.pravatar.cc/100?u=9" },
+                { id: 110, name: "Legend_01", gifts: 400, img: "https://i.pravatar.cc/100?u=10" }
+            ];
+            return users.sort((a, b) => b.gifts - a.gifts);
+        } catch (error) { console.error(error); }
+    }
+
+    function goToProfile(userId) { window.location.href = `user_profile.html?id=${userId}`; }
+
+    async function render() {
+        const users = await getLiveLeaderboard();
+        if(!users) return;
+
+        const podiumArea = document.getElementById('podium-area');
+        podiumArea.innerHTML = `
+            <div class="podium-base p-rank2" onclick="goToProfile(${users[1].id})">
+                <div class="profile-wrapper">
+                    <img src="c1.png" class="crown-anim" style="width:65%; z-index:11;">
+                    <img class="avatar-img" src="${users[1].img}">
+                </div>
+                <span class="podium-rank-text">TOP 2</span>
+                <div class="podium-gift-container">
+                    <img src="gift.png" class="gift-icon-small">
+                    <span class="podium-gift">${users[1].gifts}</span>
+                </div>
+            </div>
+            <div class="podium-base p-rank1" onclick="goToProfile(${users[0].id})">
+                <div class="profile-wrapper">
+                    <img src="c.png" class="crown-anim" style="width:65%; z-index:11;">
+                    <img class="avatar-img" src="${users[0].img}">
+                </div>
+                <span class="podium-rank-text">TOP 1</span>
+                <div class="podium-gift-container">
+                    <img src="gift.png" class="gift-icon-small">
+                    <span class="podium-gift">${users[0].gifts}</span>
+                </div>
+            </div>
+            <div class="podium-base p-rank3" onclick="goToProfile(${users[2].id})">
+                <div class="profile-wrapper">
+                    <img src="c2.png" class="crown-anim" style="width:65%; z-index:11;">
+                    <img class="avatar-img" src="${users[2].img}">
+                </div>
+                <span class="podium-rank-text">TOP 3</span>
+                <div class="podium-gift-container">
+                    <img src="gift.png" class="gift-icon-small">
+                    <span class="podium-gift">${users[2].gifts}</span>
+                </div>
+            </div>
+        `;
+
+        const listItems = document.getElementById('rank-list-items');
+        listItems.innerHTML = users.slice(3, 10).map((user, i) => {
+            const rankNum = i + 4;
+            return `<div class="rank-item" onclick="goToProfile(${user.id})">
+                <div class="rank-n">${rankNum}</div>
+                <img class="list-avatar" src="${user.img}">
+                <div class="user-name">${user.name}</div>
+                <div class="list-gift-container">
+                    <img src="gift.png" class="gift-icon-list">
+                    <div class="gift-val">${user.gifts}</div>
+                </div>
+            </div>`}).join('');
+    }
+
+    function startTimer() {
+        const eventEnd = new Date();
+        eventEnd.setDate(eventEnd.getDate() + 7);
+        setInterval(() => {
+            const diff = eventEnd - new Date();
+            if (diff <= 0) return;
+            document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24)).toString().padStart(2,'0');
+            document.getElementById('hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2,'0');
+            document.getElementById('mins').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2,'0');
+            document.getElementById('secs').innerText = Math.floor((diff % (1000 * 60)) / 1000).toString().padStart(2,'0');
+        }, 1000);
+    }
+
+    function toggleMusic() {
+        const music = document.getElementById('chillMusic');
+        music.paused ? music.play() : music.pause();
+    }
+
+    render();
+    startTimer();
+    setInterval(render, 30000); 
+</script>
+</body>
+</html>
